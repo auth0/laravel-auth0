@@ -85,6 +85,16 @@ test('expiresAfter() defaults to +1 year and accepts changes to its value', func
         ->toBeLessThan((new DateTime('now +350 seconds'))->getTimestamp());
 });
 
+test('expiresAfter() accepts a DateInterval', function (): void {
+    $cacheItem = new CacheItemBridge('testing', 42, true);
+
+    $cacheItem->expiresAfter(new DateInterval('PT300S'));
+
+    expect($cacheItem->getExpiration()->getTimestamp())
+        ->toBeGreaterThan((new DateTime('now +250 seconds'))->getTimestamp())
+        ->toBeLessThan((new DateTime('now +350 seconds'))->getTimestamp());
+});
+
 test('miss() returns a configured instance', function (): void {
     $cacheItem = new CacheItemBridge('testing', 42, true);
     $newCacheItem = $cacheItem->miss('testing123');
