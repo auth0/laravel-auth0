@@ -366,9 +366,11 @@ final class AuthenticationGuard extends GuardAbstract implements AuthenticationG
         $sdk = $this->sdk();
         $sdk->refreshState();
 
+        /**
+         * @var null|object{user: array<mixed>, idToken: null|string, accessToken: null|string, accessTokenScope: array<string>, accessTokenExpiration: int, refreshToken: null|string} $credentials
+         */
         $credentials = $sdk->getCredentials();
 
-        /** @var mixed $credentials */
         if (is_object($credentials) && property_exists($credentials, 'user') && property_exists($credentials, 'idToken') && property_exists($credentials, 'accessToken') && property_exists($credentials, 'accessTokenScope') && property_exists($credentials, 'accessTokenExpiration') && property_exists($credentials, 'refreshToken')) {
             $decoded = null;
 

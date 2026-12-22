@@ -46,7 +46,7 @@ abstract class SessionBridgeAbstract extends BridgeAbstract
 
         if (array_key_exists($key, $payload)) {
             unset($payload[$key]);
-            $this->getStore()->put($this->getPrefix(), json_encode(array_filter($payload), JSON_THROW_ON_ERROR));
+            $this->getStore()->put($this->getPrefix(), json_encode(array_filter($payload, static fn (mixed $value): bool => (bool) $value), JSON_THROW_ON_ERROR));
         }
     }
 

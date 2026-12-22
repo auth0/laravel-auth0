@@ -23,6 +23,7 @@ abstract class LogoutControllerAbstract extends ControllerAbstract
 {
     /**
      * @psalm-suppress RedundantCastGivenDocblockType
+     * @psalm-suppress RedundantCondition
      *
      * @param Request $request
      */

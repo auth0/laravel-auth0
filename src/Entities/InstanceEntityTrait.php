@@ -43,6 +43,10 @@ trait InstanceEntityTrait
         return $this;
     }
 
+    /**
+     * @param null|array<string>|SdkConfiguration $configuration
+     * @param null|string                         $guardConfigurationName
+     */
     public static function create(
         SdkConfiguration | array | null $configuration = null,
         ?string $guardConfigurationName = null,

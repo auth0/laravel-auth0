@@ -25,6 +25,8 @@ abstract class LoginControllerAbstract extends ControllerAbstract
     /**
      * @phpcsSuppress SlevomatCodingStandard.Functions.UnusedParameter
      *
+     * @psalm-suppress RedundantCondition
+     *
      * @param Request $request
      */
     public function __invoke(

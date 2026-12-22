@@ -47,11 +47,11 @@ abstract class InstanceEntityAbstract extends EntityAbstract
                 }
 
                 if (is_array($defaultConfiguration) && [] !== $defaultConfiguration) {
-                    $configuration = array_merge($configuration, array_filter($defaultConfiguration));
+                    $configuration = array_merge($configuration, array_filter($defaultConfiguration, static fn (mixed $value): bool => (bool) $value));
                 }
 
                 if (is_array($guardConfiguration) && [] !== $guardConfiguration) {
-                    $configuration = array_merge($configuration, array_filter($guardConfiguration));
+                    $configuration = array_merge($configuration, array_filter($guardConfiguration, static fn (mixed $value): bool => (bool) $value));
                 }
             }
 

@@ -27,6 +27,7 @@ abstract class CallbackControllerAbstract extends ControllerAbstract
 {
     /**
      * @psalm-suppress InvalidArgument
+     * @psalm-suppress RedundantCondition
      *
      * @param Request $request
      */
@@ -55,10 +56,6 @@ abstract class CallbackControllerAbstract extends ControllerAbstract
             $state = null;
         }
 
-        /**
-         * @var null|string $code
-         * @var null|string $state
-         */
         try {
             if (null !== $code && null !== $state) {
                 Events::framework(new Attempting($guard::class, ['code' => $code, 'state' => $state], true));

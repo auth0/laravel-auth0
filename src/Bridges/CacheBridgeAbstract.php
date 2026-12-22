@@ -57,6 +57,9 @@ abstract class CacheBridgeAbstract extends BridgeAbstract
         return $this->getCache()->forget($key);
     }
 
+    /**
+     * @param array<string> $keys
+     */
     final public function deleteItems(array $keys): bool
     {
         $deleted = true;
