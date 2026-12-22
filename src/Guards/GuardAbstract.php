@@ -246,6 +246,7 @@ abstract class GuardAbstract implements Guard
         bool $reset = false,
     ): Auth0Interface {
         if (! $this->sdk instanceof InstanceEntityContract || $reset) {
+            /** @var string $configurationName */
             $configurationName = $this->config['configuration'] ?? $this->name;
 
             $this->sdk = InstanceEntity::create(
@@ -337,21 +338,21 @@ abstract class GuardAbstract implements Guard
 
         if (isset($implements[JsonSerializable::class])) {
             /**
-             * @var JsonSerializable $user
+             * @var Authenticatable&JsonSerializable $user
              */
             $response = json_encode($user->jsonSerialize(), JSON_THROW_ON_ERROR);
         }
 
         if (null === $response && isset($implements[Jsonable::class])) {
             /**
-             * @var Jsonable $user
+             * @var Authenticatable&Jsonable $user
              */
             $response = $user->toJson();
         }
 
         if (null === $response && isset($implements[Arrayable::class])) {
             /**
-             * @var Arrayable $user
+             * @var Arrayable&Authenticatable $user
              */
             try {
                 $response = json_encode($user->toArray(), JSON_THROW_ON_ERROR);

@@ -18,9 +18,9 @@ interface AuthenticateMiddlewareContract extends MiddlewareContract
     /**
      * Handle an incoming request.
      *
-     * @param Request $request
-     * @param Closure $next
-     * @param string  $scope
+     * @param Request                    $request
+     * @param Closure(Request): Response $next
+     * @param string                     $scope
      */
     public function handle(
         Request $request,

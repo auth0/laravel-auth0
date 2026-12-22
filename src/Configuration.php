@@ -337,6 +337,7 @@ final class Configuration implements ConfigurationContract
 
         if (self::CONFIG_DOMAIN === $setting && null === $result) {
             // Fallback to extracting the tenant domain from the signing key subject.
+            /** @var string $temp */
             $temp = self::getJson()['signing_keys.0.subject'] ?? '';
             $temp = explode('=', $temp);
 
@@ -352,12 +353,13 @@ final class Configuration implements ConfigurationContract
      * @codeCoverageIgnore
      *
      * @psalm-suppress DocblockTypeContradiction
+     * @psalm-suppress NoEnvOutsideConfig
      */
     public static function getEnvironment(): array
     {
         if (null === self::$environment) {
             $path = self::getPath();
-            $laravelEnvironment = env('APP_ENV');
+            $laravelEnvironment = env('APP_ENV'); // @phpstan-ignore larastan.noEnvCallsOutsideOfConfig
             $laravelEnvironment = is_string($laravelEnvironment) && '' !== trim($laravelEnvironment) ? trim($laravelEnvironment) : 'local';
 
             $env = [];
@@ -431,12 +433,14 @@ final class Configuration implements ConfigurationContract
 
     /**
      * @codeCoverageIgnore
+     *
+     * @psalm-suppress NoEnvOutsideConfig
      */
     public static function getJson(): array
     {
         if (null === self::$json) {
             $path = self::getPath();
-            $laravelEnvironment = env('APP_ENV');
+            $laravelEnvironment = env('APP_ENV'); // @phpstan-ignore larastan.noEnvCallsOutsideOfConfig
             $laravelEnvironment = is_string($laravelEnvironment) && '' !== trim($laravelEnvironment) ? trim($laravelEnvironment) : 'local';
 
             $configuration = [];

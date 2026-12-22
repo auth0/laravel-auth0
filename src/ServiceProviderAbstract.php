@@ -205,9 +205,6 @@ abstract class ServiceProviderAbstract extends ServiceProvider
         if (true === config('auth0.registerMiddleware')) {
             $kernel = $this->app->make(Kernel::class);
 
-            /**
-             * @var \Illuminate\Foundation\Http\Kernel $kernel
-             */
             $kernel->appendMiddlewareToGroup('web', AuthenticatorMiddleware::class);
             $kernel->prependToMiddlewarePriority(AuthenticatorMiddleware::class);
 

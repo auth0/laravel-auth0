@@ -21,15 +21,21 @@ abstract class MiddlewareAbstract
     final public function getAuthenticationGuard(
         ?string $guard = null,
     ): AuthenticationGuardContract {
+        /** @var AuthenticationGuardContract */
         return app('auth0.authenticator');
     }
 
     final public function getAuthorizationGuard(
         ?string $guard = null,
     ): AuthorizationGuardContract {
+        /** @var AuthorizationGuardContract */
         return app('auth0.authorizer');
     }
 
+    /**
+     * @param Request                    $request
+     * @param Closure(Request): Response $next
+     */
     abstract public function handle(
         Request $request,
         Closure $next,

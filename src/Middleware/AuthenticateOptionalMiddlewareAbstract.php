@@ -9,6 +9,7 @@ use Auth0\Laravel\Events;
 use Auth0\Laravel\Events\Middleware\StatefulMiddlewareRequest;
 use Auth0\Laravel\Guards\GuardContract;
 use Closure;
+use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,9 +23,9 @@ abstract class AuthenticateOptionalMiddlewareAbstract extends MiddlewareAbstract
     /**
      * @psalm-suppress UndefinedInterfaceMethod
      *
-     * @param Request $request
-     * @param Closure $next
-     * @param string  $scope
+     * @param Request                    $request
+     * @param Closure(Request): Response $next
+     * @param string                     $scope
      */
     final public function handle(
         Request $request,
@@ -39,7 +40,8 @@ abstract class AuthenticateOptionalMiddlewareAbstract extends MiddlewareAbstract
 
         Events::dispatch(new StatefulMiddlewareRequest($request, $guard));
 
-        $credential = $guard->find(GuardContract::SOURCE_SESSION);
+        /** @var Guard&GuardContract $guard */
+        $credential = $guard->find(GuardContract::SOURCE_SESSION); // @phpstan-ignore method.notFound
 
         if ($credential instanceof CredentialEntityContract && ('' === $scope || $guard->hasScope($scope, $credential))) {
             $guard->login($credential);

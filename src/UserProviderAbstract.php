@@ -83,28 +83,7 @@ abstract class UserProviderAbstract
         }
 
         if (class_exists(self::TELESCOPE) && true === config('telescope.enabled')) {
-            static $depth = 0;
-            static $lastCalled = null;
-
-            /**
-             * @var int  $depth
-             * @var ?int $lastCalled
-             */
-            if (null === $lastCalled) {
-                $lastCalled = time();
-            }
-
-            if ($lastCredentials !== $credentials || time() - $lastCalled > 10) {
-                $lastResponse = null;
-                $depth = 0;
-            }
-
-            if ($depth >= 1) {
-                return $lastResponse;
-            }
-
-            ++$depth;
-            $lastCalled = time();
+            $lastResponse = null;
             $lastCredentials = $credentials;
         }
 
@@ -124,7 +103,7 @@ abstract class UserProviderAbstract
      *
      * @param mixed $identifier
      */
-    final public function retrieveById($identifier): ?Authenticatable
+    final public function retrieveById($identifier): null
     {
         return null;
     }
@@ -188,6 +167,7 @@ abstract class UserProviderAbstract
     protected function getConfiguration(
         string $key,
     ): array | string | null {
+        /** @var null|array<mixed>|string */
         return $this->config[$key] ?? null;
     }
 

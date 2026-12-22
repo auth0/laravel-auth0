@@ -16,12 +16,12 @@ use Illuminate\Contracts\Auth\Authenticatable;
  */
 final class UserRepository extends UserRepositoryAbstract implements UserRepositoryContract
 {
-    public function fromAccessToken(array $user): ?Authenticatable
+    public function fromAccessToken(array $user): Authenticatable
     {
         return new StatelessUser($user);
     }
 
-    public function fromSession(array $user): ?Authenticatable
+    public function fromSession(array $user): Authenticatable
     {
         return new StatefulUser($user);
     }

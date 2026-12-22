@@ -37,6 +37,7 @@ abstract class UserAbstract
 
     final public function getAuthIdentifier(): int | string | null
     {
+        /** @var null|int|string */
         return $this->attributes['sub'] ?? $this->attributes['user_id'] ?? $this->attributes['email'] ?? null;
     }
 
