@@ -14,7 +14,12 @@ parameters:
         - '#Method (.*) has parameter (.*) with no value type specified in iterable type array.#'
         - '#no value type specified in iterable type array.#'
         - '#Dynamic call to static method (.*).#'
+        - identifier: missingType.generics
+        -
+            identifier: trait.unused
+            paths:
+                - src/Traits/ActingAsAuth0User.php
+                - src/Traits/Impersonate.php
 
     reportUnmatchedIgnoredErrors: false
     treatPhpDocTypesAsCertain: false
-    checkGenericClassInNonGenericObjectType: false

@@ -28,6 +28,8 @@
     </issueHandlers>
 
     <plugins>
-        <pluginClass class="Psalm\LaravelPlugin\Plugin" />
+        <pluginClass class="Psalm\LaravelPlugin\Plugin">
+            <resolveConfigReturnTypes value="false" />
+        </pluginClass>
     </plugins>
 </psalm>
